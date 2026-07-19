@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DIP Diet Agent | Disciplined & Intelligent Plan</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#111827,#1e293b);
+color:white;
+overflow-x:hidden;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 10%;
+position:fixed;
+width:100%;
+background:rgba(0,0,0,.3);
+backdrop-filter:blur(10px);
+z-index:999;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#00f5d4;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav a:hover{
+color:#00f5d4;
+}
+
+/* Hero */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+background:
+radial-gradient(circle at top,#0ea5e922,transparent),
+linear-gradient(135deg,#0f172a,#111827);
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero span{
+color:#00f5d4;
+}
+
+.hero p{
+font-size:20px;
+max-width:700px;
+margin:auto;
+line-height:1.7;
+color:#ddd;
+}
+
+.btn{
+margin-top:35px;
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:#00f5d4;
+color:#111;
+font-weight:bold;
+transition:.4s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 30px #00f5d4;
+}
+
+/* Sections */
+
+section{
+padding:100px 10%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:60px;
+color:#00f5d4;
+}
+
+/* Cards */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(12px);
+padding:30px;
+border-radius:20px;
+transition:.4s;
+border:1px solid rgba(255,255,255,.1);
+}
+
+.card:hover{
+transform:translateY(-12px);
+box-shadow:0 20px 40px rgba(0,245,212,.3);
+}
+
+.card h3{
+margin-bottom:15px;
+color:#00f5d4;
+}
+
+/* Calculator */
+
+.calculator{
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,.08);
+padding:40px;
+border-radius:20px;
+}
+
+input{
+width:100%;
+padding:15px;
+margin:12px 0;
+border:none;
+border-radius:10px;
+font-size:17px;
+}
+
+.result{
+margin-top:25px;
+font-size:22px;
+color:#00f5d4;
+}
+
+/* Diet */
+
+#plan{
+margin-top:30px;
+padding:20px;
+background:#0ea5e920;
+border-radius:15px;
+line-height:2;
+}
+
+/* Footer */
+
+footer{
+text-align:center;
+padding:30px;
+background:#000;
+margin-top:80px;
+}
+
+/* Animation */
+
+.fade{
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "cf62b46a15df469d972fa756a7bff4a3_215c2c7c-0ad4-4929-839b-49fa0f8ed335",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/cf62b46a15df469d972fa756a7bff4a3:215c2c7c-0ad4-4929-839b-49fa0f8ed335::",
+    chatOptions: {
+        agentId: "d653f827-789a-4af5-b5fd-4b33dddd9caa", 
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+        wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);                     
+</script>
+<nav>
+
+<div class="logo">🥗 DIP Agent</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#features">Features</a></li>
+<li><a href="#calculator">BMI</a></li>
+<li><a href="#diet">Diet Plan</a></li>
+</ul>
+
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>Welcome to <span>DIP Diet Agent</span></h1>
+
+<p>
+
+Disciplined & Intelligent Plan helps you achieve your fitness goals using smart nutrition, healthy habits, BMI analysis, and personalized diet suggestions.
+
+</p>
+
+<button class="btn" onclick="document.getElementById('about').scrollIntoView()">Explore</button>
+
+</div>
+
+</section>
+
+<section id="about" class="fade">
+
+<h2 class="title">About DIP</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>🥗 Smart Nutrition</h3>
+<p>Balanced meals with proteins, healthy fats, vitamins, and minerals designed for long-term health.</p>
+</div>
+
+<div class="card">
+<h3>🤖 Intelligent Planning</h3>
+<p>AI-inspired recommendations according to your BMI and health goals.</p>
+</div>
+
+<div class="card">
+<h3>🏆 Discipline</h3>
+<p>Healthy habits, hydration reminders, and consistent meal timing for better results.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="features" class="fade">
+
+<h2 class="title">Features</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>📊 BMI Calculator</h3>
+<p>Know your body condition instantly.</p>
+</div>
+
+<div class="card">
+<h3>🍎 Diet Recommendation</h3>
+<p>Healthy meal suggestions according to BMI.</p>
+</div>
+
+<div class="card">
+<h3>💧 Hydration</h3>
+<p>Stay hydrated with smart water reminders.</p>
+</div>
+
+<div class="card">
+<h3>🔥 Daily Motivation</h3>
+<p>Stay disciplined with healthy lifestyle tips.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="calculator" class="fade">
+
+<h2 class="title">BMI Calculator</h2>
+
+<div class="calculator">
+
+<input type="number" id="weight" placeholder="Weight (kg)">
+
+<input type="number" id="height" placeholder="Height (cm)">
+
+<button class="btn" onclick="calculateBMI()">Calculate BMI</button>
+
+<div class="result" id="bmiResult"></div>
+
+</div>
+
+</section>
+
+<section id="diet" class="fade">
+
+<h2 class="title">Diet Recommendation</h2>
+
+<div class="calculator">
+
+<button class="btn" onclick="generatePlan()">Generate Diet Plan</button>
+
+<div id="plan">
+
+Click the button to receive a healthy diet suggestion.
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 DIP Diet Agent • Disciplined & Intelligent Plan
+
+</footer>
+
+<script>
+
+// BMI
+
+function calculateBMI(){
+
+let weight=parseFloat(document.getElementById("weight").value);
+
+let height=parseFloat(document.getElementById("height").value)/100;
+
+if(!weight||!height){
+
+alert("Enter valid values");
+
+return;
+
+}
+
+let bmi=(weight/(height*height)).toFixed(1);
+
+let status="";
+
+if(bmi<18.5)
+status="Underweight";
+
+else if(bmi<25)
+status="Healthy";
+
+else if(bmi<30)
+status="Overweight";
+
+else
+status="Obese";
+
+document.getElementById("bmiResult").innerHTML=
+`BMI : <b>${bmi}</b><br>Status : <b>${status}</b>`;
+
+}
+
+// Diet Generator
+
+const plans=[
+
+`🥗 Breakfast
+Oats + Milk + Banana
+
+🍎 Lunch
+Brown Rice + Dal + Salad
+
+🥜 Snack
+Almonds + Fruits
+
+🍗 Dinner
+Grilled Chicken + Vegetables`,
+
+`🥚 Breakfast
+Boiled Eggs + Toast
+
+🥙 Lunch
+Chapati + Paneer + Salad
+
+🍌 Snack
+Banana Smoothie
+
+🥗 Dinner
+Soup + Mixed Vegetables`,
+
+`🥣 Breakfast
+Poha + Fruits
+
+🍚 Lunch
+Rice + Rajma + Curd
+
+🥜 Snack
+Dry Fruits
+
+🐟 Dinner
+Fish + Salad + Soup`
+
+];
+
+function generatePlan(){
+
+let random=Math.floor(Math.random()*plans.length);
+
+document.getElementById("plan").innerHTML=plans[random];
+
+}
+
+// Scroll Animation
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+})
+
+})
+
+document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
